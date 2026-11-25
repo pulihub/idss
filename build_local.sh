@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
-BDIR=$HOME/idss_builds
+BDIR=${1:-"$HOME/idss_builds"}
 
 mkdir -p "$BDIR/gsoap-2.8"
 cp -r "$SCRIPT_DIR"/gsoap-2.8 "$BDIR"

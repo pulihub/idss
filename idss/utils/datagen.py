@@ -15,6 +15,8 @@ from sqlite3 import Error
 
 from faker import Faker
 
+HOME=os.environ.get('HOME')
+NODE_NAME=os.environ.get('HOSTNAME')
 
 def openDatabaseConnection(databaseFile):
     """open a connection to the Sqlite database databaseFile"""
@@ -26,7 +28,6 @@ def openDatabaseConnection(databaseFile):
 
     # print("The database connection is now open\n")
     return con
-
 
 def closeDatabaseConnection(con):
     """close the connection con"""
@@ -71,15 +72,15 @@ def insertData(con, sql, params):
 
 def main():
     fake = Faker()
-    if 'POD_NAME' in os.environ:
-        Faker.seed(abs(hash(os.environ.get('POD_NAME', 'idss'))))
-    else: 
+    if 'NODE_NAME' in os.environ:
+        Faker.seed(abs(hash(NODE_NAME)))
+    else:
         current_GMT = time.time()
         Faker.seed(current_GMT)
     numargs = len(sys.argv)
-    if numargs == 2:
-        records = int(sys.argv[1])
-        filename = f"/usr/local/server/idss_db"
+    if numargs == 3:
+        filename = sys.argv[1]
+        records = int(sys.argv[2])
         connection = openDatabaseConnection(filename)
         if connection is not None:
             # generate fake records and ingest the database

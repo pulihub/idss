@@ -2,7 +2,7 @@
 
 sed -i "s/<Hostname>.*<\/Hostname>/<Hostname>"$HOSTNAME.idss.local"<\/Hostname>/g" /etc/idss_conf.xml
 
-python /datagen.py $IDSS_NR;
+python /datagen.py "/usr/local/server/idss_db" $IDSS_NR;
 
 cp /certs/* /usr/local/server
 cp /certs/* /usr/local/bin 

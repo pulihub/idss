@@ -1,0 +1,44 @@
+general:
+  stop_time: 40s
+  model_unblocked_syscall_latency: true
+network:
+  graph:
+    type: 1_gbit_switch
+# experimental:
+#   strace_logging_mode: standard
+hosts:
+  peer0: # bootstrap node
+    network_node_id: 0
+    ip_addr: 11.0.0.1
+    processes:
+      - path: /home/pulimeno/idss_builds/idss_test/start_node.sh
+        environment:
+          HOME: "/home/pulimeno"
+          IDSS_ADDR: "11.0.0.1"
+        start_time: 1s
+        expected_final_state: {exited: 0}
+
+  peer1:
+    network_node_id: 0
+    ip_addr: 11.0.0.2
+    processes:
+      - path: /home/pulimeno/idss_builds/idss_test/start_node.sh
+        environment:
+          HOME: "/home/pulimeno"
+          IDSS_BOOTSTRAP_IP: "11.0.0.1"
+          IDSS_ADDR: "11.0.0.2"
+        start_time: 10s
+        expected_final_state: {exited: 0}
+
+  querynode:
+    network_node_id: 0
+    ip_addr: 11.0.0.3
+    processes:
+      - path: /home/pulimeno/idss_builds/idss_test/query.sh
+        args: "5"
+        environment:
+          HOME: "/home/pulimeno"
+          IDSS_BOOTSTRAP_IP: "11.0.0.1"
+          IDSS_ADDR: "11.0.0.3"
+        start_time: 25s
+        expected_final_state: {exited: 0}
