@@ -18,7 +18,9 @@ Prof. Marco Pulimeno
 
 This package includes a web service and related sample clients.
 
-To build, first install the dependencies listed in dependencies.txt, then:
+To build locally, first install the dependencies launching `install_dep.sh`, then use the script `build_local.sh <build_dir>` or manually invoke the following commands:
+
+```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE="Release" -D CMAKE_C_COMPILER=clang -D CMAKE_CXX_COMPILER=clang++ [-DCMAKE_INSTALL_PREFIX="installation directory"];
 
 cmake --build build -v;
@@ -30,6 +32,7 @@ cmake --install build -v;
 
 To clean, simply remove the build directory:
 rm -fr build
+```
 
 ******************************************
 
