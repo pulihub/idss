@@ -17,6 +17,7 @@ make install exec_prefix=/gsoap_bin
 EOF
 
 COPY idss /idss
+COPY utils /utils
 
 RUN <<EOF
 mkdir -p /idss/bin && cp /gsoap_bin/bin/soapcpp2 /idss/bin/soapcpp2

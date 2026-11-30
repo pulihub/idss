@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 
-CPWD=`pwd`
-cd /usr/local/bin;
-./idss_get_file_client -h 127.0.0.1 -q $1;
-cd $CPWD;
+IDSS_DIR=${IDSS_DIR:-/usr/local}
+QUERY_NODE=${1:-127.0.0.1}
+
+export LD_LIBRARY_PATH="$IDSS_DIR/lib:$LD_LIBRARY_PATH"
+
+"$IDSS_DIR"/idss_get_file_client -h $QUERY_NODE -q $2;

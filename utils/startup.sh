@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
 
-set -x
-
 IDSS_DIR=${IDSS_DIR:-/usr/local}
 IDSS_PORT=${IDSS_PORT:-19000}
 P2P_PORT=${P2P_PORT:-19001}
