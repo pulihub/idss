@@ -1,17 +1,17 @@
 ******************************************
 
-IDSS - The InnoCYPES Data Storage Service
+## IDSS - The InnoCYPES Data Storage Service
 
-This software Copyright (C) 2022-2026
+Copyright (C) 2022-2026
 University of Salento, Italy
 
 Design and implementation by:
 
-Prof. Massimo Cafaro
-Prof. Italo Epicoco
+- Prof. Massimo Cafaro
+- Prof. Italo Epicoco
 
 CMake configuration and Docker image:
-Prof. Marco Pulimeno
+- Prof. Marco Pulimeno
 
 ******************************************
 

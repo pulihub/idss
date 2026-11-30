@@ -43,18 +43,20 @@ EOF
 FROM ubuntu:noble AS idss
 RUN apt-get update && apt-get install -y libxml2 libnsl2 libsqlite3-0 python3 python3.12-venv dnsutils
 
-# transfer install files from build image
-COPY --from=build /usr/local/server /usr/local/server
-COPY --from=build /usr/local/bin /usr/local/bin
-COPY --from=build /usr/local/info.d /usr/local/info.d
-COPY --from=build /usr/local/lib /usr/local/lib
-COPY --from=build /etc/idss_conf.xml /etc/idss_conf.xml
-COPY --from=build /usr/local/server/idss_db /usr/local/server/idss_db
-COPY --from=build /idss/utils/startup.sh /
-COPY --from=build /idss/utils/datagen.py /
+ENV IDSS_DIR="/idss"
 
-ENV LD_LIBRARY_PATH="/usr/local/lib:$LD_LIBRARY_PATH"
+# transfer install files from build image
+COPY --from=build /usr/local/server "$IDSS_DIR"/server
+COPY --from=build /usr/local/bin "$IDSS_DIR"/bin
+COPY --from=build /usr/local/info.d "$IDSS_DIR"/info.d
+COPY --from=build /usr/local/lib "$IDSS_DIR"/lib
+COPY --from=build /etc/idss_conf.xml "$IDSS_DIR"/etc/idss_conf.xml
+COPY --from=build /usr/local/server/idss_db "$IDSS_DIR"/server/idss_db
+COPY --from=build /utils/startup.sh /
+COPY --from=build /utils/datagen.py /
+
 ENV IDSS_PORT=19000
+ENV P2P_PORT=19001
 ENV IDSS_NR=10
 
 RUN <<EOF
