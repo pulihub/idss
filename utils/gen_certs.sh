@@ -44,7 +44,7 @@ openssl ca -config ca.cnf -selfsign -keyfile ca.key -in ca.csr -out cacert.pem \
 for NAME in server client; do
   openssl genrsa -out $NAME.key 2048
   openssl req -new -key $NAME.key -subj "/CN=$NAME" -out $NAME.csr
-  openssl ca -config ca.cnf -cert cacert.pem -keyfile ca.key -in $NAME.csr -out $NAMEcert.pem \
+  openssl ca -config ca.cnf -cert cacert.pem -keyfile ca.key -in $NAME.csr -out "$NAME"cert.pem \
     -startdate $START -enddate $END -extensions v3_leaf -batch -notext
 done
 

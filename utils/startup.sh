@@ -12,7 +12,23 @@ python3 /datagen.py "$IDSS_DIR"/server/idss_db $IDSS_NR;
 cp /certs/* "$IDSS_DIR"/server
 cp /certs/* "$IDSS_DIR"/bin 
 
-sed "s/<Hostname>.*<\/Hostname>/<Hostname>"$HOSTNAME.local"<\/Hostname>/g" "$IDSS_DIR"/etc/idss_conf.xml > idss_conf.xml
+cat > idss_conf.xml << EOF
+<iDSSConf>
+  <Settings>
+    <Hostname>$HOSTNAME.local</Hostname>
+    <SystemInfo_SD>$IDSS_DIR/info.d/systeminfo_sd</SystemInfo_SD>
+    <UserInfo_SD>$IDSS_DIR/info.d/server</UserInfo_SD>
+    <iNodeInfo_SD>$IDSS_DIR/info.d/inodeinfo_sd</iNodeInfo_SD>
+    <QueryTempFiles_SD>$IDSS_DIR/info.d/query_tempfiles</QueryTempFiles_SD>
+    <QueryResults_SD>$IDSS_DIR/info.d/query_results</QueryResults_SD>
+    <RegistrationPeriod>60</RegistrationPeriod>
+    <PurgePeriod>600</PurgePeriod>
+    <Sqlite_Db_Path>$IDSS_DIR/server/idss_db</Sqlite_Db_Path>
+  </Settings>
+</iDSSConf>
+EOF
+
+# sed "s/<Hostname>.*<\/Hostname>/<Hostname>"$HOSTNAME.local"<\/Hostname>/g" "$IDSS_DIR"/etc/idss_conf.xml > idss_conf.xml
 
 cp "$IDSS_DIR"/server/idss_db ./idss_db
 
