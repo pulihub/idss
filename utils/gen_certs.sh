@@ -57,4 +57,3 @@ openssl x509 -in servercert.pem -noout -dates -subject
 # 4. Concatena certificato e key
 cat servercert.pem server.key > server.pem
 cat clientcert.pem client.key > client.pem
-

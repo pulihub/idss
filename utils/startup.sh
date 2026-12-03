@@ -10,7 +10,8 @@ export LD_LIBRARY_PATH="$IDSS_DIR/lib:$LD_LIBRARY_PATH"
 python3 /datagen.py "$IDSS_DIR"/server/idss_db $IDSS_NR;
 
 cp /certs/* "$IDSS_DIR"/server
-cp /certs/* "$IDSS_DIR"/bin 
+cp /certs/* "$IDSS_DIR"/bin
+cp /certs/* /
 
 cat > idss_conf.xml << EOF
 <iDSSConf>
