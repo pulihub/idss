@@ -25,7 +25,7 @@ REGION_WEIGHT = [0.30, 0.25, 0.35, 0.10]
 # nome: (peso, down Mbit, up Mbit, delay ms, jitter ms, loss %)
 PROFILES = {
     'fiber':  (0.40, 1500, 1500,  2,  0.5, 0.01),
-    'cable':  (0.40,  200,   50,  8,  2,   0.05),
+    'cable':  (0.40,  500,   50,  8,  2,   0.05),
     'dsl':    (0.20,  100,   20, 18,  4,   0.1),
 #    'mobile': (0.20,  30,  10, 35, 15,   0.8),
 }
