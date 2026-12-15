@@ -41,3 +41,8 @@ python3 -m venv "$BDIR"/pyenv;
 export PATH="$BDIR/pyenv/bin:$PATH"
 
 pip3 install faker
+
+cp -r "$BDIR"/pyenv "$BDIR"/idss-bin
+cp -r "$SCRIPT_DIR"/utils "$BDIR"/idss-bin
+
+
