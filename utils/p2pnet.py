@@ -27,7 +27,7 @@ PROFILES = {
     'fiber':  (0.30, 500, 200,  2,  0.5, 0.01),
     'cable':  (0.30, 100,  20,  8,  2,   0.05),
     'dsl':    (0.20,  20,   2, 18,  4,   0.1),
-    'mobile': (0.20,  30,  10, 35, 15,   0.8),
+#    'mobile': (0.20,  30,  10, 35, 15,   0.8),
 }
 MB_PER_NS = 1.2  # RAM per namespace, esclusa la tua app (misurati ~0.8)
 

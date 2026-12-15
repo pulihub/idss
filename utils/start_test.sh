@@ -60,6 +60,6 @@ echo "At the end, the mininet prompt will be showed, through which you can inter
 echo "In order to check the real number of IDSS nodes running, lauch in a separate terminal window: idss_count.sh"
 
 sudo IDSS_DIR="$IDSS_DIR" IDSS_TEST_DIR="$IDSS_TEST_DIR" \
-  python3 /home/user/idss_bin/utils/p2pnet.py --peers $N --nat 0 --stagger "$WAIT_TIME" \
-  --logs /home/user/idss_test/nodes \
-  --app "/home/user/idss_bin/utils/start_idss.sh {name} {ip} {ip} {boot}"
+  python3 "$IDSS_DIR"/utils/p2pnet.py --peers $N --nat 0 --stagger "$WAIT_TIME" \
+  --logs "$IDSS_TEST_DIR"/nodes \
+  --app "$IDSS_DIR/utils/start_idss.sh {name} {ip} {ip} {boot}"
