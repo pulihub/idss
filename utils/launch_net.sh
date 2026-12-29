@@ -4,6 +4,8 @@
 # poi lancia mininet con il numero di nodi indicati e per ogni nodo esegue start_idss.sh per avviare idss.
 # Uso:  start_test.sh <nodi_su_questo_host> <record_per_nodo>
 
+date;
+
 if [[ $# -ne 3 || ! $1 =~ ^[1-9][0-9]*$ || ! $2 =~ ^[1-9][0-9]*$ || ! $3 =~ ^[1-9][0-9]*$ ]]; then
   echo "Uso: $0 <nodi_su_questo_host> <record_per_nodo> <tempo di attesa tra l'avvio di nodi successivi (s)>" >&2
   exit 1
@@ -15,7 +17,7 @@ WAIT_TIME=$3
 
 # Percorsi: tutto sta dentro IDSS_DIR (la cartella idss-bin)
 USER_HOME=$(getent passwd "${SUDO_USER:-$(id -un)}" | cut -d: -f6)   # anche con sudo
-IDSS_DIR=$(realpath -m -- "${IDSS_DIR:-$USER_HOME/idss_bin}")
+IDSS_DIR=${IDSS_DIR:-$USER_HOME/idss_bin}
 IDSS_TEST_DIR=${IDSS_TEST_DIR:-$USER_HOME/idss_tests}          # tutto ciò che riguarda la simulazione
 IDSS_NODES_DIR=$IDSS_TEST_DIR/nodes   # una cartella per ogni nodo
 TEMPLATE=$IDSS_DIR/server/idss_db
@@ -60,6 +62,6 @@ echo "At the end, the mininet prompt will be showed, through which you can inter
 echo "In order to check the real number of IDSS nodes running, lauch in a separate terminal window: idss_count.sh"
 
 sudo IDSS_DIR="$IDSS_DIR" IDSS_TEST_DIR="$IDSS_TEST_DIR" \
-  python3 "$IDSS_DIR"/utils/p2pnet.py --peers $N --nat 0 --stagger "$WAIT_TIME" \
+  python3 "$IDSS_DIR"/utils/lannet.py --peers $N --stagger "$WAIT_TIME" \
   --logs "$IDSS_TEST_DIR"/nodes \
   --app "$IDSS_DIR/utils/start_idss.sh {name} {ip} {ip} {boot}"

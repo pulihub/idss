@@ -24,9 +24,10 @@ BACKBONE = {('eu', 'na'): 45, ('eu', 'as'): 90, ('eu', 'sa'): 100,
 REGION_WEIGHT = [0.30, 0.25, 0.35, 0.10]
 # nome: (peso, down Mbit, up Mbit, delay ms, jitter ms, loss %)
 PROFILES = {
-    'fiber':  (0.40, 1500, 1500,  2,  0.5, 0.01),
-    'cable':  (0.40,  500,   50,  8,  2,   0.05),
-    'dsl':    (0.20,  100,   20, 18,  4,   0.1),
+    'fiber1':  (0.40, 1000, 1000,  2,  0.5, 0.01),
+    'fiber2':  (0.40, 1000, 1000,  2,  0.5, 0.01),
+    'cable':   (0.40,  500,   50,  8,    2, 0.05),
+#    'dsl':    (0.20, 100, 20, 18,  4,   0.1),
 #    'mobile': (0.20,  30,  10, 35, 15,   0.8),
 }
 MB_PER_NS = 1.2  # RAM per namespace, esclusa la tua app (misurati ~0.8)
@@ -306,7 +307,7 @@ def main():
     ap.add_argument('--peers', type=int, default=100)
     ap.add_argument('--peers-per-edge', type=int, default=50)
     ap.add_argument('--tier2', type=int, default=3, help='router tier2 per regione')
-    ap.add_argument('--nat', type=float, default=0.6, help='frazione di peer dietro NAT')
+    ap.add_argument('--nat', type=float, default=0, help='frazione di peer dietro NAT')
     ap.add_argument('--symmetric', type=float, default=0.15, help='frazione di NAT "symmetric"')
     ap.add_argument('--port-forward', type=int, nargs='+', metavar='PORTA',
                     help='i NAT inoltrano queste porte (UDP e TCP) al peer, es. 19000 19001')
