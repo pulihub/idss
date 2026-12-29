@@ -60,6 +60,6 @@ ARGS=(-p "$IDSS_PORT"
 if [ "$NAME" != h1 ]; then
   ARGS+=(-j "$BOOT_IP:$P2P_PORT")
 fi
-export LD_PRELOAD="$IDSS_DIR/utils/nodontroute.so"
+#export LD_PRELOAD="$IDSS_DIR/utils/nodontroute.so"
 cd "$IDSS_DIR"/bin || exit 1
 exec "$IDSS_DIR"/bin/idss "${ARGS[@]}"

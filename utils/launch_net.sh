@@ -6,19 +6,20 @@
 
 date;
 
-if [[ $# -ne 3 || ! $1 =~ ^[1-9][0-9]*$ || ! $2 =~ ^[1-9][0-9]*$ || ! $3 =~ ^[1-9][0-9]*$ ]]; then
-  echo "Uso: $0 <nodi_su_questo_host> <record_per_nodo> <tempo di attesa tra l'avvio di nodi successivi (s)>" >&2
+if [[ $# -ne 4 || ! $2 =~ ^[1-9][0-9]*$ || ! $3 =~ ^[1-9][0-9]*$ || ! $4 =~ ^[1-9][0-9]*$ ]]; then
+  echo "Use: $0 <python mininet config> <number of peers> <record_per_peer> <waiting time between app launches (s)>" >&2
   exit 1
 fi
 
-N=$1
-RECORDS=$2
-WAIT_TIME=$3
+NETCONF=$1
+N=$2
+RECORDS=$3
+WAIT_TIME=$4
 
 # Percorsi: tutto sta dentro IDSS_DIR (la cartella idss-bin)
 USER_HOME=$(getent passwd "${SUDO_USER:-$(id -un)}" | cut -d: -f6)   # anche con sudo
-IDSS_DIR=${IDSS_DIR:-$USER_HOME/idss_bin}
-IDSS_TEST_DIR=${IDSS_TEST_DIR:-$USER_HOME/idss_tests}          # tutto ciò che riguarda la simulazione
+IDSS_DIR=${IDSS_DIR:-$USER_HOME/idss-bin}
+IDSS_TEST_DIR=${IDSS_TEST_DIR:-$USER_HOME/idss-tests}          # tutto ciò che riguarda la simulazione
 IDSS_NODES_DIR=$IDSS_TEST_DIR/nodes   # una cartella per ogni nodo
 TEMPLATE=$IDSS_DIR/server/idss_db
 DATAGEN=$IDSS_DIR/utils/datagen.py
@@ -57,11 +58,11 @@ for (( i=1; i<=N; i++ )); do
 done
 
 echo "Done: $N database in $IDSS_NODES_DIR"
-echo "Launching mininet with $N nodes and waiting time for successive node start of $WAIT_TIME seconds$"
+echo "Launching mininet with $NETCONF mininet configuration and $N nodes. Waiting time between p2p app start: $WAIT_TIME seconds"
 echo "At the end, the mininet prompt will be showed, through which you can interact with the IDSS net."
 echo "In order to check the real number of IDSS nodes running, lauch in a separate terminal window: idss_count.sh"
 
 sudo IDSS_DIR="$IDSS_DIR" IDSS_TEST_DIR="$IDSS_TEST_DIR" \
-  python3 "$IDSS_DIR"/utils/lannet.py --peers $N --stagger "$WAIT_TIME" \
+  python3 "$IDSS_DIR/utils/$NETCONF" --peers "$N" --stagger "$WAIT_TIME" \
   --logs "$IDSS_TEST_DIR"/nodes \
   --app "$IDSS_DIR/utils/start_idss.sh {name} {ip} {ip} {boot}"

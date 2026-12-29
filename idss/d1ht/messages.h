@@ -574,7 +574,7 @@ struct D1HT_STAT_body {
 			}																												\
 	 	    struct sockaddr_in socket_address;																				\
 			turn_on = 1;																									\
-			XEQ_EXEC( setsockopt(connection, SOL_SOCKET, SO_DONTROUTE, &turn_on, sizeof(turn_on)), XEQ_WARNING);			\
+			/*XEQ_EXEC( setsockopt(connection, SOL_SOCKET, SO_DONTROUTE, &turn_on, sizeof(turn_on)), XEQ_WARNING);*/		\
 			BZERO(socket_address);																							\
 			socket_address.sin_family 		= AF_INET;																		\
 			socket_address.sin_port 		= myport;																		\

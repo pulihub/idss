@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
-BDIR=${1:-"$HOME/idss_builds"}
+BDIR=${1:-"$HOME/idss-builds"}
+
+cd gsoap-2.8
+autoreconf -fiv
+cd ..
 
 mkdir -p "$BDIR/gsoap-2.8"
 cp -r "$SCRIPT_DIR"/gsoap-2.8 "$BDIR"
@@ -35,14 +39,13 @@ cmake --install "$BDIR/idss/build" -v;
 
 sqlite3 "$BDIR"/idss-bin/server/idss_db < "$BDIR"/idss/schema/create_schema_p2p.sql
 
-mkdir "$BDIR"/pyenv;
-python3 -m venv "$BDIR"/pyenv;
+mkdir "$BDIR"/idss-bin/pyenv;
+python3 -m venv "$BDIR"/idss-bin/pyenv;
 
-export PATH="$BDIR/pyenv/bin:$PATH"
+export PATH="$BDIR/idss-bin/pyenv/bin:$PATH"
 
 pip3 install faker
 
-cp -r "$BDIR"/pyenv "$BDIR"/idss-bin
 cp -r "$SCRIPT_DIR"/utils "$BDIR"/idss-bin
 
 
