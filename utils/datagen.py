@@ -72,7 +72,7 @@ def insertData(con, sql, params):
 
 def main():
     fake = Faker()
-    if 'NODE_NAME' in os.environ:
+    if len(NODE_NAME) > 0:
         Faker.seed(abs(hash(NODE_NAME)))
     else:
         current_GMT = time.time()

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Genera un database per ogni nodo della rete da simulare, con i nomi attesi da start_idss.sh:
+# Create a database for each network node to be simulated, using the directory names expected by start_idss.sh:
 #   <IDSS_TEST_DIR>/<node_name>/idss_db
-# poi lancia mininet con il numero di nodi indicati e per ogni nodo esegue start_idss.sh per avviare idss.
-# Uso:  start_test.sh <nodi_su_questo_host> <record_per_nodo>
+# Then launch Mininet with the specified number of nodes and execute start_idss.sh on each node to start IDSS.
+# Usage: launch_net.sh <python mininet config> <number of peers> <record_per_peer> <waiting time between app launches (s)>
 
 date;
 
@@ -11,16 +11,28 @@ if [[ $# -ne 4 || ! $2 =~ ^[1-9][0-9]*$ || ! $3 =~ ^[1-9][0-9]*$ || ! $4 =~ ^[1-
   exit 1
 fi
 
+if [ -z "$IDSS_TEST_DIR" ]; then
+    echo "IDSS_TEST_DIR env var not set"
+    exit 1
+fi
+
+if [ -z "$IDSS_DIR" ]; then
+    echo "IDSS_DIR env var not set"
+    exit 1
+fi
+
+echo "IDSS DIR = $IDSS_DIR"
+echo "IDSS_TEST_DIR = $IDSS_TEST_DIR"
+
 NETCONF=$1
 N=$2
 RECORDS=$3
 WAIT_TIME=$4
 
-# Percorsi: tutto sta dentro IDSS_DIR (la cartella idss-bin)
-USER_HOME=$(getent passwd "${SUDO_USER:-$(id -un)}" | cut -d: -f6)   # anche con sudo
+USER_HOME=$(getent passwd "${SUDO_USER:-$(id -un)}" | cut -d: -f6) 
 IDSS_DIR=${IDSS_DIR:-$USER_HOME/idss-bin}
-IDSS_TEST_DIR=${IDSS_TEST_DIR:-$USER_HOME/idss-tests}          # tutto ciò che riguarda la simulazione
-IDSS_NODES_DIR=$IDSS_TEST_DIR/nodes   # una cartella per ogni nodo
+IDSS_TEST_DIR=${IDSS_TEST_DIR:-$USER_HOME/idss-tests} 
+IDSS_NODES_DIR=$IDSS_TEST_DIR/nodes 
 TEMPLATE=$IDSS_DIR/server/idss_db
 DATAGEN=$IDSS_DIR/utils/datagen.py
 
@@ -32,27 +44,23 @@ for f in "$TEMPLATE" "$DATAGEN"; do
   [[ -f $f ]] || { echo "File non trovato: $f" >&2; exit 1; }
 done
 
-# Interprete Python: il primo che ha il modulo Faker
 if [[ -z ${PYTHON:-} ]]; then
   for p in "$IDSS_DIR/pyenv/bin/python3" /usr/bin/python3; do
     if [[ -x $p ]] && "$p" -c 'import faker' 2>/dev/null; then PYTHON=$p; break; fi
   done
 fi
 [[ -n ${PYTHON:-} ]] && "$PYTHON" -c 'import faker' ||
-  { echo "Nessun Python con il modulo Faker (impostare PYTHON=/percorso/python3)" >&2; exit 1; }
+  { echo "No Python with Faker module (set PYTHON=/path_to/python3)" >&2; exit 1; }
 
-  echo "Generating $N database with $RECORDS records each in $IDSS_NODES_DIR"
+echo "Generating $N database with $RECORDS records each in $IDSS_NODES_DIR"
 
 for (( i=1; i<=N; i++ )); do
   name=h${i}
   dir=$IDSS_NODES_DIR/$name
   echo "[$(( i ))/$N] $name"
   mkdir -p "$dir"
-  # si riparte sempre dal template: rieseguire lo script non accumula record
   cp "$TEMPLATE" "$dir/idss_db.tmp"
-  # senza NODE_NAME nell'ambiente, datagen.py usa l'ora corrente come seme
-  env -u NODE_NAME "$PYTHON" "$DATAGEN" "$dir/idss_db.tmp" "$RECORDS"
-  # il database compare con il nome definitivo solo se la generazione è riuscita
+  "$PYTHON" "$DATAGEN" "$dir/idss_db.tmp" "$RECORDS"
   mv "$dir/idss_db.tmp" "$dir/idss_db"
   cp -r "$IDSS_DIR/info.d" "$dir"
 done

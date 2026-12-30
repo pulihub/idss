@@ -1,6 +1,0 @@
-name,ip,public_ip,nat,profile,region,edge
-h1,10.1.0.2,10.1.0.2,public,fiber2,eu,e0
-h2,10.2.0.2,10.2.0.2,public,fiber1,na,e1
-h3,10.3.0.2,10.3.0.2,public,fiber1,as,e2
-h4,10.4.0.2,10.4.0.2,public,fiber1,sa,e3
-h5,10.5.0.2,10.5.0.2,public,fiber2,sa,e4

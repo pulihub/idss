@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Uso (da p2pnet --app):  start_idss.sh <nome> <ip-locale> <ip-pubblico> <ip-bootstrap>
-# nome = h1, h2, ... (h1 e' il bootstrap)
+
+# Used by lannet | p2pnet --app:  start_idss.sh <name> <local-ip> <public-ip> <bootstrap-ip>
+# name = h1, h2, ... (h1 is the bootstrap node)
 
 NAME=$1; LOCAL_IP=$2; PUBLIC_IP=$3; BOOT_IP=$4
 
