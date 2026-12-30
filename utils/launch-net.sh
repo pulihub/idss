@@ -60,13 +60,13 @@ for (( i=1; i<=N; i++ )); do
   echo "[$(( i ))/$N] $name"
   mkdir -p "$dir"
   cp "$TEMPLATE" "$dir/idss_db.tmp"
-  "$PYTHON" "$DATAGEN" "$dir/idss_db.tmp" "$RECORDS"
+  "$PYTHON" "$DATAGEN" "$name" "$dir/idss_db.tmp" "$RECORDS"
   mv "$dir/idss_db.tmp" "$dir/idss_db"
   cp -r "$IDSS_DIR/info.d" "$dir"
 done
 
 echo "Done: $N database in $IDSS_NODES_DIR"
-echo "Launching mininet with $NETCONF mininet configuration and $N nodes. Waiting time between p2p app start: $WAIT_TIME seconds"
+echo "Launching $NETCONF mininet simulation with $N nodes. Waiting time between two peers joining: $WAIT_TIME seconds"
 echo "At the end, the mininet prompt will be showed, through which you can interact with the IDSS net."
 echo "In order to check the real number of IDSS nodes running, lauch in a separate terminal window: idss_count.sh"
 

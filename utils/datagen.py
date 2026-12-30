@@ -72,15 +72,17 @@ def insertData(con, sql, params):
 
 def main():
     fake = Faker()
-    if len(NODE_NAME) > 0:
-        Faker.seed(abs(hash(NODE_NAME)))
-    else:
-        current_GMT = time.time()
-        Faker.seed(current_GMT)
     numargs = len(sys.argv)
-    if numargs == 3:
-        filename = sys.argv[1]
-        records = int(sys.argv[2])
+    if numargs == 4:
+        seed = sys.argv[1]
+        if seed != 'none':
+            Faker.seed(abs(hash(seed)))
+        else:
+            current_GMT = time.time()
+            Faker.seed(current_GMT)
+
+        filename = sys.argv[2]
+        records = int(sys.argv[3])
         connection = openDatabaseConnection(filename)
         if connection is not None:
             # generate fake records and ingest the database
@@ -107,7 +109,7 @@ def main():
 
     else:
         print(
-            "Error: number of servers and/or number of records not available on the command line"
+            f"Use {sys.argv[0]} <seed string | none (for random seed)> <database file> <number of records to generate>"
         )
 
 

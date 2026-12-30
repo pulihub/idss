@@ -46,5 +46,6 @@ export PATH="$BDIR/idss-bin/pyenv/bin:$PATH"
 pip3 install faker
 
 cp -r "$SCRIPT_DIR"/utils "$BDIR"/idss-bin
+cp "$BDIR"/idss-bin/server/idss "$BDIR"/idss-bin/bin
 
 

@@ -1,6 +1,7 @@
 #! /usr/bin/env bash
 
-QUERY=${1:-"SELECT * FROM tb_user;"}
+PREFIX=${1:-"query"}
+QUERY=${2:-"SELECT * FROM tb_user;"}
 IDSS_DIR=${IDSS_DIR:-"/usr/local"}
 IDSS_TEST_DIR=${IDSS_TEST_DIR:-"$HOME/idss-test"}
 IDSS_PORT=${IDSS_PORT:-19000}
@@ -17,6 +18,6 @@ for t in "${TIMES[@]}"; do
 	sleep $t
 	uqi=$(grep -oP 'UQI:\s+\K[0-9]+' query_out.txt 2>/dev/null)
 	"$IDSS_DIR"/bin/idss_get_file_client -h $QNODE_IP -q $uqi 2>&1 > /dev/null
-	cp "$IDSS_DIR/bin/$uqi.xml" "$IDSS_TEST_DIR"/queries/result_after_"$t".xml 
+	cp "$IDSS_DIR/bin/$uqi.xml" "$IDSS_TEST_DIR"/queries/"$PREFIX"_result_after_"$t"secs.xml 
 	echo $t "$uqi".xml
 done
