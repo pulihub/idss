@@ -2,10 +2,6 @@
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 BDIR=${1:-"$HOME/idss-builds"}
 
-cd gsoap-2.8
-autoreconf -fiv
-cd ..
-
 mkdir -p "$BDIR/gsoap-2.8"
 cp -r "$SCRIPT_DIR"/gsoap-2.8 "$BDIR"
 
@@ -13,7 +9,10 @@ mkdir -p "$BDIR/idss"
 cp -r "$SCRIPT_DIR"/idss "$BDIR"
 
 cd "$BDIR/gsoap-2.8" || exit
+
+autoreconf -fiv
 ./configure
+
 make
 mkdir -p "$BDIR/gsoap_bin"
 sudo make install exec_prefix="$BDIR/gsoap_bin"
