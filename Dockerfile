@@ -53,7 +53,7 @@ COPY --from=build /usr/local/info.d "$IDSS_DIR"/info.d
 COPY --from=build /usr/local/lib "$IDSS_DIR"/lib
 COPY --from=build /etc/idss_conf.xml "$IDSS_DIR"/etc/idss_conf.xml
 COPY --from=build /usr/local/server/idss_db "$IDSS_DIR"/server/idss_db
-COPY --from=build /utils/startup.sh /
+COPY --from=build /utils/docker-startup.sh /
 COPY --from=build /utils/datagen.py /
 
 ENV IDSS_PORT=19000
@@ -69,4 +69,4 @@ ENV PATH="/pyenv/bin:$PATH"
 
 RUN pip3 install faker
 
-ENTRYPOINT [ "/startup.sh" ]
+ENTRYPOINT [ "/docker-startup.sh" ]
